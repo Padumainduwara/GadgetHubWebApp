@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "GadgetHubWebApp\\GadgetHubWebApp.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "GadgetHub.Auth\\GadgetHub.Auth.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:tns="http://tempuri.org/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="SubmitOrderForApproval">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="cartItems" type="tns:ArrayOfCartItem" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfCartItem">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="CartItem" nillable="true" type="tns:CartItem" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="CartItem">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ProductID" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Quantity" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SubmitOrderForApprovalResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SubmitOrderForApprovalResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPendingOrders">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetPendingOrdersResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetPendingOrdersResult" type="tns:ArrayOfOrder" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfOrder">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Order" nillable="true" type="tns:Order" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Order">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="OrderID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="OrderDate" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="OrderStatus" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="TotalAmount" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="Details" type="tns:ArrayOfOrderDetail" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfOrderDetail">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="OrderDetail" nillable="true" type="tns:OrderDetail" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="OrderDetail">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ProductName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Quantity" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Price" type="s:decimal" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="ApproveOrder">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="orderId" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ApproveOrderResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="RejectOrder">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="orderId" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RejectOrderResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetMyOrders">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetMyOrdersResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetMyOrdersResult" type="tns:ArrayOfOrder" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="SubmitOrderForApprovalSoapIn">
+    <wsdl:part name="parameters" element="tns:SubmitOrderForApproval" />
+  </wsdl:message>
+  <wsdl:message name="SubmitOrderForApprovalSoapOut">
+    <wsdl:part name="parameters" element="tns:SubmitOrderForApprovalResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetPendingOrdersSoapIn">
+    <wsdl:part name="parameters" element="tns:GetPendingOrders" />
+  </wsdl:message>
+  <wsdl:message name="GetPendingOrdersSoapOut">
+    <wsdl:part name="parameters" element="tns:GetPendingOrdersResponse" />
+  </wsdl:message>
+  <wsdl:message name="ApproveOrderSoapIn">
+    <wsdl:part name="parameters" element="tns:ApproveOrder" />
+  </wsdl:message>
+  <wsdl:message name="ApproveOrderSoapOut">
+    <wsdl:part name="parameters" element="tns:ApproveOrderResponse" />
+  </wsdl:message>
+  <wsdl:message name="RejectOrderSoapIn">
+    <wsdl:part name="parameters" element="tns:RejectOrder" />
+  </wsdl:message>
+  <wsdl:message name="RejectOrderSoapOut">
+    <wsdl:part name="parameters" element="tns:RejectOrderResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetMyOrdersSoapIn">
+    <wsdl:part name="parameters" element="tns:GetMyOrders" />
+  </wsdl:message>
+  <wsdl:message name="GetMyOrdersSoapOut">
+    <wsdl:part name="parameters" element="tns:GetMyOrdersResponse" />
+  </wsdl:message>
+  <wsdl:portType name="OrderProcessingServiceSoap">
+    <wsdl:operation name="SubmitOrderForApproval">
+      <wsdl:input message="tns:SubmitOrderForApprovalSoapIn" />
+      <wsdl:output message="tns:SubmitOrderForApprovalSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPendingOrders">
+      <wsdl:input message="tns:GetPendingOrdersSoapIn" />
+      <wsdl:output message="tns:GetPendingOrdersSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ApproveOrder">
+      <wsdl:input message="tns:ApproveOrderSoapIn" />
+      <wsdl:output message="tns:ApproveOrderSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RejectOrder">
+      <wsdl:input message="tns:RejectOrderSoapIn" />
+      <wsdl:output message="tns:RejectOrderSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMyOrders">
+      <wsdl:input message="tns:GetMyOrdersSoapIn" />
+      <wsdl:output message="tns:GetMyOrdersSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="OrderProcessingServiceSoap" type="tns:OrderProcessingServiceSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="SubmitOrderForApproval">
+      <soap:operation soapAction="http://tempuri.org/SubmitOrderForApproval" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPendingOrders">
+      <soap:operation soapAction="http://tempuri.org/GetPendingOrders" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ApproveOrder">
+      <soap:operation soapAction="http://tempuri.org/ApproveOrder" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RejectOrder">
+      <soap:operation soapAction="http://tempuri.org/RejectOrder" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMyOrders">
+      <soap:operation soapAction="http://tempuri.org/GetMyOrders" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="OrderProcessingServiceSoap12" type="tns:OrderProcessingServiceSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="SubmitOrderForApproval">
+      <soap12:operation soapAction="http://tempuri.org/SubmitOrderForApproval" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPendingOrders">
+      <soap12:operation soapAction="http://tempuri.org/GetPendingOrders" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ApproveOrder">
+      <soap12:operation soapAction="http://tempuri.org/ApproveOrder" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RejectOrder">
+      <soap12:operation soapAction="http://tempuri.org/RejectOrder" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMyOrders">
+      <soap12:operation soapAction="http://tempuri.org/GetMyOrders" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="OrderProcessingService">
+    <wsdl:port name="OrderProcessingServiceSoap" binding="tns:OrderProcessingServiceSoap">
+      <soap:address location="https://localhost:44309/OrderProcessingService.asmx" />
+    </wsdl:port>
+    <wsdl:port name="OrderProcessingServiceSoap12" binding="tns:OrderProcessingServiceSoap12">
+      <soap12:address location="https://localhost:44309/OrderProcessingService.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
